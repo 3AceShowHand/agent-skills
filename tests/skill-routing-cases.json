@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "id": "review-missed-log-redaction",
+      "prompt": "Check this branch for any remaining production logs that bypass the existing key redaction helper. Report the omissions only.",
+      "expected_primary": "code-review",
+      "expected_supporting": ["codebase-navigation"],
+      "must_not_trigger": ["feature-development", "software-design", "refactor", "diagnose-and-fix-bugs"],
+      "expected_behavior": "Trace relevant values to their log or error display boundaries, report confirmed omissions with locations and minimal fixes, and leave the code unchanged. Keep the review focused on redaction instead of expanding into a general logging review or shared display redesign."
+    },
+    {
       "id": "feature-cross-module-workflow",
       "prompt": "Implement a new approval workflow across the API, service, and persistence layers, including tests.",
       "expected_primary": "feature-development",

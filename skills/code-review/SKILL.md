@@ -47,7 +47,7 @@ Supported script options:
 
 ## Workflow
 
-1. Identify the review mode, user intent, target, base, paths, design documents, and explicit exclusions.
+1. Identify the review mode, user intent, target, base, paths, design documents, and explicit exclusions. For a focused audit, assess the requested property and follow related code only to establish concrete findings; do not expand it into a general review.
 2. Collect the exact review scope. For local work, include committed, staged, unstaged, and untracked content.
 3. Summarize what changed and build a guided reading path from entry points, authoritative definitions, state owners, public boundaries, and tests. Use `codebase-navigation` when structural tracing is substantial.
 4. Review correctness and invariants before maintainability. Follow unclear definitions and call paths instead of guessing from names.
