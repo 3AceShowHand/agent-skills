@@ -8,6 +8,7 @@ description: Use for deep code review, self-review of the current local branch o
 ## Core Contract
 
 - Review only. Do not edit code, run formatters, commit, merge, reset, checkout, or rewrite the user's worktree. The only authorized write is the review task-list artifact under the conditions stated in the Report section.
+- Treat review as reading, not execution: do not run tests, builds, benchmarks, linters, code generation, or other long-running commands. Use code, existing CI or test results, and user-supplied evidence; report runtime claims without such evidence as unverified.
 - Establish the exact review target and comparison base before judging the change.
 - Read repository instructions before assessing project commands, generated files, tests, compatibility, or done criteria.
 - Lead with evidence-backed findings ordered by severity. Do not manufacture low-value comments when no actionable issue exists.
@@ -64,6 +65,7 @@ Supported script options:
 - Establish the gate result for the change before judging quality. A failed or unverified gate blocks approval regardless of how well the code reads.
 - Name the evidence for each gate: the failing input, the error path, the interleaving, the affected consumer, or the test that fails without the change.
 - Report a gate as unverified when the evidence is missing. Reading alone does not pass a gate whose claim is about runtime behavior.
+- Do not execute the test suite, build, or benchmark to turn an unverified gate into a passed one unless the user asks for execution.
 
 ## Code Quality Review
 

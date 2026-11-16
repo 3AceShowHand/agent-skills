@@ -40,6 +40,7 @@ If CodeGraph is missing, reports that the repository is not initialized, or lack
 - Do not use commit messages, history, or symbol presence as a substitute for reading the implementation that produced the behavior.
 - Do not read the whole repository when targeted structural queries or searches are sufficient.
 - Do not initialize, rebuild, or mutate a code index without explicit direction.
+- Do not run tests, builds, benchmarks, or other long-running verification; answer from repository evidence.
 - Do not use CodeGraph for a simple literal search or exact known-file edit.
 - Do not use external documentation tools for repository-owned business logic.
 - Do not turn navigation into implementation or review unless the user requested that broader task.
