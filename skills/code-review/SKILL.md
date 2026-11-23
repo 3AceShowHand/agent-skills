@@ -56,9 +56,9 @@ Supported script options:
 6. Review tests for changed behavior, boundaries, failure paths, regression coverage, and signal quality. Assign assertions to the module that owns the invariant; caller tests cover their own contracts, including lifecycle responsibilities they actually own. Request additional caller coverage only for a demonstrated contract gap; receiving a borrowed helper alone provides no evidence of one. Flag repeated helper assertions in callers when they add no independent coverage.
 7. Check performance hygiene for changed runtime paths: algorithmic complexity, expected scale, repeated IO, avoidable allocation or copying, blocking, and contention. Require measurement only when making a performance claim.
 8. Route specialist risks when deeper analysis is needed.
-9. Verify each candidate finding against the actual code or design, remove speculative or style-only comments, and order the remaining findings by severity.
+9. Verify each candidate finding against the actual code or design. When a claim depends on another component, read that component only as far as the line that decides the claim. Remove speculative or style-only comments, and order the remaining findings by severity.
 10. Report findings first, followed by scope, evidence, unresolved questions, and unverified areas.
-11. When actionable findings remain and the user or repository has authorized a durable review artifact, create or update a Markdown review task list through `write-great-document`. Treat unresolved findings as unfinished remediation work after the review ends, and represent every unresolved finding as a top-level `- [ ]` task. Group tasks by severity and include evidence, required outcomes, and verification. Keep the chat report findings-first and link the artifact.
+11. When actionable findings remain and the user or repository has authorized a durable review artifact, create or update a Markdown review task list through `write-great-document`. Treat unresolved findings as unfinished remediation work after the review ends, and represent every unresolved finding as a top-level `- [ ]` task. Group tasks by severity and include the problem, one minimal repository example, the root cause, evidence, required outcomes, and verification. Keep the chat report findings-first and link the artifact.
 
 ## Correctness Gates
 
@@ -99,7 +99,7 @@ Use `code-review` to preserve the common scope and final findings. Load speciali
 
 ## Report
 
-1. Actionable findings ordered by severity. For each finding, include location or design area, evidence, impact, and a concrete fix or investigation direction.
+1. Actionable findings ordered by severity. For each finding, include the problem, one minimal example in repository terms, the root cause, impact, evidence, and a concrete fix or investigation direction.
 2. Review scope: base and head, commit range, dirty scopes, paths, design documents, and exclusions.
 3. Guided reading path when it helps the user continue the review.
 4. Questions only when evidence cannot resolve a material issue.

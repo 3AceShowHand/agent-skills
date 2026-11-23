@@ -24,7 +24,7 @@ Apply this Skill to all user-facing narrative content, including quoted or trans
 - Match the explanation depth to the reader's decision. Trust the reader and include necessary context once.
 - Prefer a simple construction when extra phrasing adds no meaning. Do not force three-part lists, synonym changes, symmetrical phrasing, or broad "from X to Y" ranges.
 - Write naturally in the target language without forced informality, imitation of speech, or mechanical translation.
-- Use examples only when they make a rule, distinction, or action easier to understand.
+- Give one minimal example, using names and values the source already uses, when it makes a rule, distinction, defect, or action concrete.
 
 ## Revise
 

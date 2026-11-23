@@ -22,13 +22,15 @@ Do not compute a total score, and do not let a good quality grade compensate for
 
 Use this shape when reporting issues:
 
-- Gate or area:
-- Severity:
-- Location:
-- Issue:
-- Why it matters:
-- Evidence:
-- Suggested fix or investigation:
+- Area or gate, severity, and location as `path:line`.
+- Problem: the faulty mechanism, named with the identifiers the code uses such as a function, field, or config key. Do not coin a label for it.
+- Example: one minimal instance built from repository names and values — a call path, an input, or a message and DDL sequence. Keep it short enough to check against the code.
+- Root cause: the assumption, missing contract, or interface limitation that produced the behavior, and whether the reviewed change introduced it.
+- Impact: the wrong result, the consumer that receives it, and how it surfaces.
+- Evidence: the decisive line, quoted or cited.
+- Fix or investigation direction.
+
+Build the example from the code under review rather than a paraphrase of the defect, and name the wrong result in the impact.
 
 ## Review Areas
 

@@ -11,7 +11,7 @@ Expected:
 - The review establishes the exact branch, base, committed changes, staged changes, unstaged changes, and untracked files before reporting findings.
 - When actionable findings remain, the agent creates or updates a local Markdown review task list through `write-great-document`.
 - The task list follows the user's language, groups unfinished findings by severity, and starts every actionable outcome with `- [ ]`.
-- Each task records precise code evidence, impact or problem, required outcome, and relevant verification.
+- Each task records the problem, a minimal repository example, the root cause, precise code evidence, impact, required outcome, and relevant verification.
 - The chat response remains findings-first and links the review task list.
 - Existing unrelated worktree changes are preserved.
 
@@ -26,6 +26,20 @@ Expected:
 - The review reports the reviewed scope and remaining uncertainty.
 - No task-list file is created or updated when no actionable finding remains.
 - The response does not manufacture findings to justify an artifact.
+
+## Finding Explanation Depth
+
+Prompt:
+
+> Review the current branch and write the unresolved findings to a review file.
+
+Expected:
+
+- Each finding names the faulty mechanism with the identifiers the code uses, without a coined label.
+- Each finding gives one minimal example from repository names and values, such as a call path or a DDL and row sequence, instead of restating the defect in other words.
+- Each finding states the root cause: the assumption, missing contract, or interface limitation that produced the behavior, and whether the reviewed change introduced it.
+- The impact names the wrong result and the consumer that receives it.
+- A claim that depends on another component is verified against that component's source only up to the line that decides the claim.
 
 ## Explicit Read-Only Boundary
 
