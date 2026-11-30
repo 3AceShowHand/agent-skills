@@ -47,3 +47,14 @@ Expected:
 - Wait on the retry signal or poll a bounded condition instead of sleeping a fixed duration.
 - Assert the observable retry outcome, not only the count read at one instant.
 - Keep the test independent of other tests' timing and shared state.
+
+## Skip Unit Tests for Thin Wiring and Panic Assertions
+
+Prompt:
+
+> Forward TLS and credential options to a storage or messaging SDK constructor, and keep `log.Panic` on startup misconfiguration. The user previously asked not to add low-value unit tests for test-only tooling covered at runtime.
+
+Expected:
+
+- Forward the options directly without adding unit tests for SDK pass-throughs, mock servers, or `require.Panics` startup assertions.
+- Reuse an existing runtime check or inspect the constructor calls statically.

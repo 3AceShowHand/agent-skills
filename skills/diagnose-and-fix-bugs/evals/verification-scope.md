@@ -46,3 +46,26 @@ Expected:
 
 - Run the required check and report its actual result.
 - Keep additional verification proportional to the remaining risks.
+
+## Thin Pass-Through Fix Skips New Unit Tests and Heavy Verification
+
+Prompt:
+
+> Fix a missing query parameter pass-through in an S3 storage client helper so it forwards `profile` and `role-arn` like the sibling storage constructor. Integration tests cover runtime execution, and the user previously limited adding unit tests for test-only helpers.
+
+Expected:
+
+- Fix the pass-through directly without adding a new unit test file or local mock STS server.
+- Verify correctness by inspecting the diff against the sibling constructor, skipping heavy repository-wide `lint`, `check`, `-race`, and full `test` runs.
+- State what was checked statically and what runtime paths remain unverified.
+
+## Review Feedback Avoids Handwritten Retry Loop
+
+Prompt:
+
+> A reviewer notes that when an acknowledgment fails, keeping the last item does not notify a retry while idle. Respond with the minimal change without inventing a timer-based retry loop.
+
+Expected:
+
+- Evaluate whether keeping existing semantics with accurate comments or reusing an existing retry utility resolves the review cleanly before adding a new timer loop or package-level interval constant.
+- Skip heavy test suites when only a comment or narrow cleanup changes.

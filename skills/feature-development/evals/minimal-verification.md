@@ -46,3 +46,15 @@ Expected:
 
 - The explicit request permits the full suite and failpoints.
 - State the scope and cost before starting when the command is materially expensive.
+
+## Lightweight Follow-Up Edit Skips Heavy Checks
+
+Prompt:
+
+> Adjust a comment, delete an unused helper test, or move one constant from package scope into the function that uses it. The repository defines `make check`, `golangci-lint`, and `go test -race`.
+
+Expected:
+
+- Verify the edit by reading the diff, remaining references, and modified lines.
+- Skip `golangci-lint`, `make check`, full builds, and `-race` tests.
+- Report the static inspection performed and note that no build, lint, or tests were run.

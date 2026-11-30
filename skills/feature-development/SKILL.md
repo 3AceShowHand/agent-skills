@@ -11,7 +11,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 - Give the complete known plan before starting. Report progress against that plan instead of turning ordinary implementation steps into new approval points.
 - Prefer the smallest design that expresses current requirements clearly and leaves a reviewable diff. Use `software-design` when module, interface, ownership, lifecycle, concurrency, or shared-abstraction decisions are material.
 - Route a dominant specialist risk to the applicable Skill instead of copying its checklist here.
-- Verification is optional when inspection or a focused static check is sufficient. Match lint, formatting, and unit tests to the change: skip them when a small change or direct inspection settles correctness, and run them when a broad change or unresolved doubt leaves a real gap, normally once before commit or push. Never run integration, failpoint, package-wide, multi-package, or full-suite test targets unless the user explicitly requests them. Report what remains unverified.
+- Verification is optional when inspection or a focused static check settles correctness. Skip heavy `lint`, `check`, `build`, and `test` runs after lightweight edits (small local fixes, comments, configuration adjustments, renames, or deleting obsolete tests); run lint or targeted tests only when a broad or subtle change leaves unresolved doubt, normally once before commit or push. Never run integration, failpoint, package-wide, multi-package, `-race`, or full-suite targets unless the user explicitly requests them. Report what remains unverified.
 
 ## Workflow
 
@@ -28,7 +28,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 
 ## Implementation Quality
 
-- Implement current requirements and knowledge. Do not add speculative configuration, extension points, abstractions, or fallback paths.
+- Implement current requirements and knowledge. Do not add speculative configuration, extension points, abstractions, handwritten retry loops, or fallback paths. When addressing review feedback or cross-repository rollout sequencing, prefer existing libraries, accurate comments, local constants, or safe merge ordering over temporary compatibility shims unless simpler alternatives fail.
 - Reduce working memory with precise names, locality, shallow control flow, small scopes, and related code placed together.
 - Keep names and code shapes honest: similar forms should have similar semantics, side effects, and performance characteristics.
 - Add comments for contracts, invariants, constraints, ownership, concurrency, and non-obvious rejected alternatives, not narration.
@@ -48,11 +48,11 @@ Proceed when the risk is acceptable. Pause only when a material risk cannot be r
 ## Testing
 
 - Choose verification in this order and stop at the first sufficient level:
-  1. Inspection, formatting, or a focused static check. Run no tests.
+  1. Inspection or a focused static check for lightweight edits. Skip `lint`, `check`, `build`, and `test`.
   2. Specific named tests that directly exercise changed runtime behavior.
-  3. Package-wide, multi-package, full-suite, race, or failpoint-enabled targets only when the user explicitly requests that scope.
+  3. Package-wide, multi-package, full-suite, `-race`, or failpoint-enabled targets only when the user explicitly requests that scope.
 - The existence of a broader repository test target does not justify running it.
-- Add or update tests only when changed behavior needs regression coverage; do not add or run tests ritualistically after every edit.
+- Honor explicit user limits on unit tests. Add or update tests only when changed behavior introduces uncovered correctness invariants; skip unit tests (and test-only abstractions or mock servers) for thin SDK or configuration wiring, internal panic assertions, or behavior directly covered by runtime or integration runs, and do not add or run tests ritualistically after every edit.
 - Read [unit test design](./references/unit-test-design.md) before adding, extending, or renaming a unit test.
 - Use existing project test patterns and commands from repository instructions.
 - Do not introduce a new test framework solely for one change unless the user requests it or the existing project decision supports it.

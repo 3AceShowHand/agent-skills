@@ -68,10 +68,10 @@ A completed code review report is a different artifact. Preserve its evidence-ba
 
 ## Ordering And Maintenance
 
-- Determine order from actual dependencies. Do not infer a dependency only from list position.
+- Determine order from actual dependencies; order multi-repository or multi-phase rollout plans strictly by safe merge and execution sequence so no earlier step breaks a downstream build before its migration lands. Do not group dependent cross-repository steps merely by repository if doing so hides a reverse dependency.
 - Without violating dependencies, order tasks from higher priority and risk to lower priority and risk.
 - Within the same risk level, prefer vertical slices that complete one end-to-end outcome before expanding.
-- Remove completed execution tasks and references that serve only those tasks immediately. For code review guides, retain useful review entry points and remove verified condition text as specified above. Preserve history only when the requested artifact calls for it.
+- Delete completed execution tasks and references that serve only those tasks immediately, never leaving checked (`- [x]`) work logs unless the user explicitly asks for history; for cross-repository steps already awaiting merge, keep only the remaining merge/verification action. For code review guides, retain useful review entry points and remove verified condition text as specified above.
 - Delete the task-list file after the final task is complete unless the user needs it retained as a durable record.
 - Update the document when scope, priority, risk, blockers, or pending verification changes.
 

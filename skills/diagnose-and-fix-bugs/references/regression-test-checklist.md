@@ -2,7 +2,8 @@
 
 ## Test Value
 
-- Identify the uncovered behavior and the invariant's owner. Reuse existing coverage when it already protects the changed behavior.
+- Identify the uncovered behavior and the invariant's owner, and honor explicit user limits on unit tests. Reuse existing coverage when it already protects the changed behavior.
+- Skip unit tests—and avoid adding test-only abstractions or mock servers—for thin SDK/configuration pass-throughs, trivial wiring, behavior directly exercised by runtime or end-to-end integration tests, or internal panic assertions.
 - The test fails before the fix and passes after it when feasible.
 - The test checks externally meaningful behavior.
 - The test is deterministic or controls timing, randomness, and concurrency.

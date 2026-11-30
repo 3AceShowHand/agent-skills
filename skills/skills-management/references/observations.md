@@ -66,19 +66,6 @@ On every update, merge overlapping entries, remove cleared entries, and trim evi
 
 ## Active Observations
 
-### ci-status-polling-after-publish
-
-- Status: `observing`
-- Affected Skills: `github-workflow`
-- First observed: 2026-11-03
-- Last observed: 2026-11-03
-- Occurrences: 1
-- Pattern: After pushing or opening a pull request the agent keeps polling CI, such as repeated `gh pr checks` calls or waiting for jobs to finish, when the user only wants the completed action reported.
-- Evidence: The user prohibited tracking CI unless explicitly asked to monitor it, and required a direct report once the requested action finished. Recorded in client memory before this import, so the original session date is unknown.
-- Attribution: `github-workflow` requires reading checks and blocking status back after publishing but does not separate a single read-back from continued polling.
-- Similarity boundary: Update when polling continues without a monitoring request. Do not update for one read-back after publishing, a status check the user asked for, or inspecting a failed gate needed to explain a result.
-- Next review trigger: Another unrequested polling loop, or a read-back instruction again interpreted as waiting for checks.
-
 ### implementation-options-offered-despite-repo-pattern
 
 - Status: `observing`
@@ -132,3 +119,16 @@ On every update, merge overlapping entries, remove cleared entries, and trim evi
 - Attribution: Repeated execution defect under investigation. `codebase-navigation` already requires tracing direct consumers and external contracts, while `ponytail-review` limits findings to the diff without authorizing local-call-count assumptions about an explicitly split delivery.
 - Similarity boundary: Update when concrete repository evidence or user-provided context links provider, consumer, and orchestration artifacts across branches or repositories. Exclude nearby branches and repositories connected only by similar names or speculative future plans.
 - Next review trigger: Reassess whether either Skill needs an explicit cross-artifact scope check after an independent recurrence, or after a review repeats this error despite having the linked delivery context up front.
+
+### branch-version-condition-unchecked-against-active-refs
+
+- Status: `observing`
+- Affected Skills: `feature-development`, `codebase-navigation`
+- First observed: 2026-11-30
+- Last observed: 2026-11-30
+- Occurrences: 1
+- Pattern: When writing SemVer or branch routing conditions in release packaging templates, the agent overlooks active release branches, calendar-semver nextgen branches, or how branch pushes compute pre-release tags (such as `-pre` ordering below `-rc`).
+- Evidence: During packaging configuration updates, the agent twice needed user corrections before enumerating active branches and verifying how push triggers map branch names to SemVer strings, narrowing the constraint to `>= X.Y.Z-beta.N, < M.0.0-0` after initially missing active beta and calendar-versioned branches.
+- Attribution: Execution defect. The agent checked recent tags and trunk versioning without checking all active release/nextgen branches and the SemVer precedence of branch `-pre` versions.
+- Similarity boundary: Update when a branch or SemVer routing condition misses active branches or pre-release ordering rules. Exclude one-off manual release overrides explicitly requested by the user.
+- Next review trigger: Another branch/version constraint bug in release or CI configuration despite existing branch inventory data.

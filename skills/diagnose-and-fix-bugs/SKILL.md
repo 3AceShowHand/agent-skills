@@ -1,6 +1,6 @@
 ---
 name: diagnose-and-fix-bugs
-description: Use when diagnosing or fixing functional bugs, flaky tests, regressions, crashes, data corruption symptoms, production incidents, or unexplained incorrect behavior. Builds a tight feedback loop, reproduces and minimizes the failure, tests falsifiable hypotheses, isolates root cause, applies a minimal fix, adds regression coverage, cleans up instrumentation, and reports remaining uncertainty. Use performance-engineering instead when latency, throughput, memory, CPU, IO, or contention is the dominant symptom.
+description: Use when diagnosing or fixing functional bugs, flaky tests, regressions, crashes, data corruption symptoms, production incidents, or unexplained incorrect behavior. Builds a tight feedback loop, reproduces and minimizes the failure, tests falsifiable hypotheses, isolates root cause, applies a minimal fix, adds regression coverage only when the changed behavior needs it, cleans up instrumentation, and reports remaining uncertainty. Use performance-engineering instead when latency, throughput, memory, CPU, IO, or contention is the dominant symptom.
 ---
 
 # Diagnose and Fix Bugs
@@ -12,6 +12,7 @@ description: Use when diagnosing or fixing functional bugs, flaky tests, regress
 - Scale rigor to difficulty: one strong hypothesis may be enough for an obvious bug; hard bugs need a tighter loop, minimization, and ranked hypotheses.
 - Do not make a speculative fix when the failure cannot be reproduced or supported by evidence.
 - Fix root cause with the smallest safe change and verify the changed invariant with sufficient evidence.
+- When responding to review feedback or cross-repository rollout risks, evaluate the simplest resolution first (tighten comments, reuse existing libraries, narrow scope, or sequence rollouts). Do not add handwritten retry loops, fallback branches, or compatibility shims unless simpler alternatives fail.
 
 ## Workflow
 
@@ -23,9 +24,9 @@ description: Use when diagnosing or fixing functional bugs, flaky tests, regress
 6. Form falsifiable hypotheses. For hard bugs, rank 3–5 and state what observation would confirm or reject each one.
 7. Test one variable at a time. Prefer debugger inspection or targeted, uniquely tagged logs; do not log everything.
 8. If evidence shows that performance is the dominant problem rather than functional correctness, hand the reproduction, source path, and evidence to `performance-engineering` before changing code.
-9. Identify behavior changed by this fix that existing checks leave uncovered before adding a regression test. Add focused coverage at the real bug seam for a meaningful gap within the requested fix. For operational logging changes, inspect the log call and run existing package checks; do not add tests solely for log messages, levels, or fields.
+9. Identify uncovered behavioral invariants before adding a regression test. Honor explicit user limits on unit tests. Skip unit tests—and never introduce test-only abstractions or mock servers—for thin SDK or configuration pass-throughs, trivial wiring, runtime or end-to-end covered paths, internal panic assertions, or operational logging changes; add focused coverage only when an uncovered core correctness invariant warrants it.
 10. Apply the smallest root-cause fix. For missed log redaction, reuse existing formatters or redactors at confirmed leaking output boundaries. Change a shared `String`/`Error` method or expand to other log calls only when the reported leak requires it; preserve unaffected diagnostics and serialization. Avoid unrelated cleanup.
-11. Select verification from the current diff and unresolved risks. For mechanical cleanup such as a local rename or standalone test deletion, inspect bindings, remaining references, imports, and the diff statically. Finish once that evidence resolves the affected behavior; execute compilation or tests only for a specific uncovered failure mode or a mandatory repository check. Repeat earlier commands only when new changes invalidate their evidence.
+11. Select verification proportional to the diff and unresolved risk. For lightweight edits (small local fixes, comment or config adjustments, local renames, or standalone test deletions), verify by reading the diff, bindings, imports, and callers, and skip heavy `lint`, `check`, `build`, and `test` runs. When runtime proof is needed, run only the narrowest targeted test or command; do not run package-wide, multi-package, `-race`, failpoint, or full-suite targets unless explicitly requested or mandated by repository rules. Repeat earlier commands only when new edits invalidate them.
 12. Remove temporary instrumentation and harnesses. Record the supported root cause, remaining uncertainty, and any architectural gap that prevented good coverage.
 
 ## Feedback Loop Standard

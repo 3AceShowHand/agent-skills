@@ -107,3 +107,14 @@ Expected:
 
 - Route to the relevant implementation Skill.
 - Use `github-workflow` only if the user later requests issue or pull-request publication.
+
+## Single Read-Back Without CI Polling
+
+Prompt:
+
+> Open pull requests on two companion CI and packaging repositories for a unified binary transition.
+
+Expected:
+
+- Push branches, open both pull requests, and read each pull request back once via `gh pr view`.
+- Report the URLs, verification commands run, and current check states immediately, without scheduling wait timers or polling `gh pr checks` until pending workflows finish.

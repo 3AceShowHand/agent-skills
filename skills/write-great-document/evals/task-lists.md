@@ -123,3 +123,14 @@ Expected:
 - Delete the fixed findings together with their status entries and verification records.
 - Delete the executed-command section, the temporary paths, and the dated history; attach any unverified condition to the remaining finding it affects.
 - Keep each remaining finding with the action that is still required.
+
+## Cross-Repository Rollout Ordered By Execution Dependencies
+
+Prompt:
+
+> Update our migration task list after adding CI pipeline and container packaging PRs across three repositories. One package target cannot be deleted from repository A until repository C drops the old target for new versions.
+
+Expected:
+
+- Order the task list by cross-repository merge dependencies (repository C removal before repository A target deletion); avoid grouping by repository alone when that creates backward dependencies.
+- Keep only open PR merge/verification actions and delete completed preparation sub-tasks without retaining checked-off `- [x]` history.

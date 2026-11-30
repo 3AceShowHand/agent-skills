@@ -21,7 +21,7 @@ description: Use when creating, updating, linking, or submitting GitHub issues a
 3. Create or update the issue when requested or required by the repository.
 4. Review the final diff and verification evidence before committing or pushing. Follow the repository's title, commit, and branch conventions.
 5. Create or update the pull request from the repository template.
-6. Read the published issue and pull request back from GitHub. Verify their bodies, labels, links, checks, and blocking status.
+6. Read the published issue or pull request back once from GitHub. Verify its body, labels, links, checks, and blocking status, then report immediately without setting timers or polling pending checks unless explicitly asked.
 
 ## Issue Content
 
@@ -65,7 +65,7 @@ Check that:
 - No internal-only information or local machine paths were published.
 - Automated labels and checks do not reveal a formatting or linkage failure.
 
-Correct publication errors promptly within the user's authorized scope. Report the final URLs, branch and commit when relevant, verification results, active checks, and any remaining blocker.
+Correct publication errors promptly within the user's authorized scope. Perform this read-back once; report the final URLs, branch and commit when relevant, verification results, active checks, and any remaining blocker immediately. Do not schedule timers or poll `gh pr checks` or workflow runs repeatedly unless the user explicitly asks to monitor CI until completion (a quick failure present on initial read-back still warrants inspecting its cause).
 
 ## Boundaries
 

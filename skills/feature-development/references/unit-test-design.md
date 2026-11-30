@@ -41,5 +41,5 @@ Use these rules when adding, extending, or renaming unit tests. Test-running sco
 ## Keep the Suite Healthy
 
 - Update or delete a test whose contract no longer exists. Keep no duplicate coverage.
-- Add a test for changed behavior or uncovered risk. A small change settled by inspection and existing coverage does not need a new test.
+- Honor explicit user limits on unit tests. Add a test only for changed behavior with uncovered core invariants; skip unit tests, test-only sink or client abstractions, mock servers, and internal panic assertions when inspection, existing coverage, or runtime/integration tests already verify the behavior.
 - When no feasible seam exists, report the reproduction and the missing seam instead of shipping a test that cannot fail.
