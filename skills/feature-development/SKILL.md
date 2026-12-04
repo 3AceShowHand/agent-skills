@@ -10,6 +10,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 - Define the requested external behavior and success criteria before choosing an implementation.
 - Give the complete known plan before starting. Report progress against that plan instead of turning ordinary implementation steps into new approval points.
 - Prefer the smallest design that expresses current requirements clearly and leaves a reviewable diff. Use `software-design` when module, interface, ownership, lifecycle, concurrency, or shared-abstraction decisions are material.
+- Apply `ponytail` at `full` intensity during design and implementation: reuse existing helpers and dependencies, prefer the standard library or a native platform feature over new code, and leave out anything the current requirements do not need.
 - Route a dominant specialist risk to the applicable Skill instead of copying its checklist here.
 - Verification is optional when inspection or a focused static check settles correctness. Skip heavy `lint`, `check`, `build`, and `test` runs after lightweight edits (small local fixes, comments, configuration adjustments, renames, or deleting obsolete tests); run lint or targeted tests only when a broad or subtle change leaves unresolved doubt, normally once before commit or push. Never run integration, failpoint, package-wide, multi-package, `-race`, or full-suite targets unless the user explicitly requests them. Report what remains unverified.
 
@@ -24,11 +25,12 @@ description: Use when implementing a non-trivial feature or enhancement that req
 7. Preserve error context and handle realistic failures from external input, IO, networks, time, and concurrency at the layer that owns them.
 8. Remove only code, files, configuration, or tests made obsolete by the change.
 9. Add regression coverage only when the changed behavior needs it, then apply the minimum verification rule above.
-10. Review the final diff for scope, correctness, simplicity, dependencies, tests, and specialist risks. Report results and remaining uncertainty.
+10. Review the final diff for scope, correctness, necessity, readability, consistency, module boundaries, tests, and specialist risks. Report results and remaining uncertainty.
 
 ## Implementation Quality
 
 - Implement current requirements and knowledge. Do not add speculative configuration, extension points, abstractions, handwritten retry loops, or fallback paths. When addressing review feedback or cross-repository rollout sequencing, prefer existing libraries, accurate comments, local constants, or safe merge ordering over temporary compatibility shims unless simpler alternatives fail.
+- Delete code, options, and abstractions made obsolete by the change instead of keeping both paths.
 - Reduce working memory with precise names, locality, shallow control flow, small scopes, and related code placed together.
 - Keep names and code shapes honest: similar forms should have similar semantics, side effects, and performance characteristics.
 - Add comments for contracts, invariants, constraints, ownership, concurrency, and non-obvious rejected alternatives, not narration.

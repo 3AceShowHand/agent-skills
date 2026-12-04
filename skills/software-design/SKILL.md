@@ -9,6 +9,7 @@ description: Use when designing or materially changing module boundaries, public
 
 - Design from required external behavior, current constraints, and explicit non-goals.
 - Understand the existing system before proposing a new structure. Use `codebase-navigation` when the required call paths, ownership, or impact are not already clear.
+- Apply `ponytail` at `full` intensity: before adding a module, interface, layer, dependency, or extension point, check whether the existing codebase, standard library, or a native platform feature already covers the need.
 - Prefer the smallest coherent design that satisfies current requirements and reduces knowledge required by callers.
 - Make ownership, interfaces, invariants, state transitions, failure handling, and verification explicit where they affect the decision.
 - Make invalid values unrepresentable in the type: choose types, constructors, and ownership so a wrong value cannot be constructed. Validate untrusted input once at the system boundary; internal functions accept already-valid values instead of re-checking their parameters.

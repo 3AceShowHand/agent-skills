@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use for deep code review, self-review of the current local branch or worktree, review of a remote pull request or branch, design review, or pre-merge assessment. Builds the correct review scope, including committed changes plus staged, unstaged, and untracked work for local reviews; creates a guided reading path; reviews correctness, simplicity, boundaries, tests, and failure modes; routes dominant specialist risks; and reports evidence-backed findings without modifying the reviewed code.
+description: Use for deep code review, self-review of the current local branch or worktree, review of a remote pull request or branch, design review, or pre-merge assessment. Builds the correct review scope, including committed changes plus staged, unstaged, and untracked work for local reviews; creates a guided reading path; reviews correctness, necessity, readability, simplicity, consistency, module boundaries, tests, failure modes, security, and performance; routes dominant specialist risks; and reports evidence-backed findings without modifying the reviewed code.
 ---
 
 # Code Review
@@ -8,6 +8,7 @@ description: Use for deep code review, self-review of the current local branch o
 ## Core Contract
 
 - Review only. Do not edit code, run formatters, commit, merge, reset, checkout, or rewrite the user's worktree. The only authorized write is the review task-list artifact under the conditions stated in the Report section.
+- Apply `ponytail` at `full` intensity throughout: use its ladder to question whether each new abstraction, dependency, option, fallback, and code path needs to exist. It narrows what the change should contain; it does not expand review scope or override correctness gates.
 - Treat review as reading, not execution: do not run tests, builds, benchmarks, linters, code generation, or other long-running commands. Use code, existing CI or test results, and user-supplied evidence; report runtime claims without such evidence as unverified.
 - Establish the exact review target and comparison base before judging the change.
 - Read repository instructions before assessing project commands, generated files, tests, compatibility, or done criteria.
@@ -52,7 +53,7 @@ Supported script options:
 2. Collect the exact review scope. For local work, include committed, staged, unstaged, and untracked content.
 3. Summarize what changed and build a guided reading path from entry points, authoritative definitions, state owners, public boundaries, and tests. Use `codebase-navigation` when structural tracing is substantial.
 4. Review correctness and invariants before maintainability. Follow unclear definitions and call paths instead of guessing from names.
-5. Review scope, simplicity, and dependency changes. Use `software-design` when module boundaries, interfaces, information hiding, ownership, lifecycle, concurrency, resources, or competing design tradeoffs are material.
+5. Review the quality areas in `references/quality-rubric.md`. Use `software-design` when module boundaries, interfaces, information hiding, ownership, lifecycle, concurrency, resources, or competing design tradeoffs are material.
 6. Review tests for changed behavior, boundaries, failure paths, regression coverage, and signal quality. Assign assertions to the module that owns the invariant; caller tests cover their own contracts, including lifecycle responsibilities they actually own. Request additional caller coverage only for a demonstrated contract gap; receiving a borrowed helper alone provides no evidence of one. Flag repeated helper assertions in callers when they add no independent coverage.
 7. Check performance hygiene for changed runtime paths: algorithmic complexity, expected scale, repeated IO, avoidable allocation or copying, blocking, and contention. Require measurement only when making a performance claim.
 8. Route specialist risks when deeper analysis is needed.
@@ -69,14 +70,10 @@ Supported script options:
 
 ## Code Quality Review
 
-- Grade these as `good`, `fair`, or `poor` through `references/quality-rubric.md`. A grade never blocks approval by itself, and a failing grade must come with one concrete improvement.
+- Correctness is decided by the correctness gates, not by a quality grade.
+- Apply `ponytail` at `full` intensity: every added abstraction, option, dependency, fallback, and code path must serve a current requirement; prefer deletion, reuse, the standard library, and existing dependencies.
+- Grade every area in `references/quality-rubric.md` as `good`, `fair`, or `poor`. The areas are necessity and scope, readability, simplicity, consistency, module design and boundaries, state and failure handling, tests, security boundaries, and performance and scale. A grade never blocks approval by itself, and a failing grade must come with one concrete improvement.
 - Reject behavior or cleanup outside the requested scope.
-- Reject speculative configuration, extension points, fallback paths, and abstractions that do not serve a current requirement.
-- Reject a new dependency when the standard library or an existing dependency already solves the need clearly, or when its maintenance, license, security, build, or runtime cost is not justified.
-- Prefer precise names, locality, shallow control flow, small scopes, and related code placed together.
-- Check that similar names and code shapes have similar semantics, side effects, error behavior, and performance characteristics.
-- Require comments to explain contracts, invariants, constraints, ownership, concurrency, or non-obvious rejected alternatives rather than narrating code.
-- Require tests to protect changed behavior, important boundaries, and realistic failures; flag tests that only mirror implementation details or add maintenance cost without useful signal.
 
 ## Specialist Routing
 
@@ -94,7 +91,7 @@ Use `code-review` to preserve the common scope and final findings. Load speciali
 
 - Read `references/review-rubric.md` for severity, verdict, and finding structure.
 - Read `references/correctness-gates.md` for the binary gates and the observation that falsifies each one.
-- Read `references/quality-rubric.md` for the graded quality areas and their naming, style, complexity, and interaction rules.
+- Read `references/quality-rubric.md` for the graded quality areas and the improvement expected in each.
 - Use `software-design` when reviewing interfaces, module design, or complex ownership boundaries; return its design findings through this Skill's severity and reporting structure.
 
 ## Report

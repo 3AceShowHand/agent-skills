@@ -1,42 +1,72 @@
 # Quality Rubric
 
-Quality is graded, not gating. Grade each area as `good`, `fair`, or `poor`, with one concrete improvement for every area below `good`. A quality grade never blocks approval by itself, and a good grade never compensates for a failed correctness gate.
+Quality is graded, not gating. Binary correctness stays with `correctness-gates.md`. Grade each area below as `good`, `fair`, or `poor`, with one concrete improvement for every area below `good`. A quality grade never blocks approval by itself, and a good grade never compensates for a failed correctness gate.
 
-## Naming
+## Necessity And Scope
+
+- Every added file, type, function, option, configuration key, dependency, and code path serves a current requirement.
+- The change deletes what it replaces instead of leaving both paths.
+- The diff contains no unrelated cleanup, reformatting, rename churn, or speculative extension point.
+- A new dependency is justified against the standard library and existing dependencies on maintenance, license, security, build, and runtime cost.
+
+## Readability
 
 - Function and method names are a verb plus object and state what the function does, not how it does it.
 - Variable and field names distinguish things within their scope, and their length matches that scope: short names in a few lines, descriptive names across a file.
 - `tmp`, `temp`, and `foo` are defects: they state nothing the reader needs. `data`, `item`, and `result` are acceptable when the role really is generic within a small scope.
-- Names of domain concepts match the code, configuration, or API of the project rather than introducing new labels.
-
-## Style
-
-- Formatting comes from the repository tooling and the surrounding files, with no unrelated reordering, re-wrapping, or import churn.
-- Local conventions (error style, constructor shape, receiver names, file layout) are followed rather than replaced.
-
-## Complexity
-
 - One job per function: its name states the job in one sentence without "and".
 - Nesting stays shallow through early returns and small scopes; related code sits together.
-- Use the repository's configured lint thresholds. Do not invent a new line-count or cyclomatic limit for the review.
+- Comments state contracts, invariants, constraints, ownership, or rejected alternatives; they do not narrate code.
 
-## Single-component design
+## Simplicity
+
+- The change uses the fewest concepts, files, layers, and moving parts that satisfy the requirement.
+- An abstraction, interface, wrapper, factory, or configuration layer earns its place by hiding a decision or reducing what callers must know; a single implementation with no current second one does not.
+- Duplication is removed when the copies encode the same knowledge and change for the same reason; look-alike code that changes for different reasons stays separate.
+- Direct, boring code beats clever compression. Shorter source is not simpler when it obscures control flow, types, or failure behavior.
+- Similar names and code shapes have similar semantics, side effects, error behavior, and performance characteristics.
+
+## Consistency
+
+- Formatting comes from the repository tooling and the surrounding files, with no unrelated reordering, re-wrapping, or import churn.
+- Local conventions (error style, constructor shape, receiver names, file layout, test style) are followed rather than replaced.
+- One concept keeps one name across the change, and names of domain concepts match the code, configuration, or API of the project instead of introducing new labels.
+- A failure keeps one representation, and equivalent operations report errors the same way.
+
+## Module Design And Boundaries
 
 - A type has one reason to change; its state and the operations that maintain it live together.
 - Only what callers need is exported; helpers stay internal.
-- No catch-all manager that owns unrelated state, and no abstraction layer with a single implementation and no near-term second one.
-- Parameter re-validation inside an internal function is a defect: point to the type, constructor, or boundary that should have prevented the invalid value. Validation belongs at the system boundary, once.
-- Tests must be able to fail on a wrong input or a broken state assertion. A test that passes for that defect is a coverage gap, not evidence.
-
-## Multi-component interaction
-
+- No catch-all manager owns unrelated state, no abstraction layer has a single implementation with no near-term second one, and no pass-through wrapper hides no decision.
 - Dependencies point one way; there is no cycle between components.
 - Every cross-component path can be drawn as a call chain from entry point to effect.
 - Shared state has a named owner and one place that mutates it.
-- Failure responsibility across components is defined: who retries, who reports, who degrades.
-- One concept keeps one name across the whole change.
+- Change amplification, hidden coupling, and knowledge a caller must duplicate are defects even when behavior is correct.
 
-## Comments and tests
+## State, Resources, And Failure
 
-- Comments state contracts, invariants, constraints, ownership, or rejected alternatives; they do not narrate code.
-- Test names are short and state the behavior; a failing test tells the reader which behavior broke.
+- Invariants are expressed in types, constructors, and ownership, so invalid values cannot be constructed; internal functions accept already-valid values instead of re-checking them.
+- Ownership, lifetime, cancellation, cleanup, and resource bounds are defined where the resource is acquired.
+- Queues, caches, maps, tasks, goroutines, files, and connections have a stated growth limit or release path.
+- Errors carry the context the caller needs, and a failed operation leaves state that a retry can start from.
+- A fallback or recovery branch handles a state that internal code can actually produce; otherwise the defect is at the producer.
+
+## Tests
+
+- Tests protect observable behavior, important boundaries, and realistic failure paths rather than mirroring implementation branches or private call order.
+- A test fails when the behavior it names breaks, and its name states that behavior.
+- The module that owns an invariant asserts it; caller tests cover their own contracts instead of re-asserting a borrowed helper.
+- Excessive setup or assertions against internals are design feedback: a leaked decision or a shallow interface.
+
+## Security And Trust Boundaries
+
+- Untrusted input is validated once at the boundary, and the validated type carries the guarantee inward.
+- Authorization, authentication, and secret handling are decided at the layer that owns them, not duplicated across callers.
+- Logs, errors, and test fixtures do not expose secrets or sensitive payloads.
+- A new external input, file, URL, query, or template path is treated as untrusted even when an upstream component also validates it.
+
+## Performance And Scale
+
+- Algorithmic complexity, allocation, copying, IO, locking, and contention fit the expected input and traffic scale.
+- An optimization is justified by measurement or a stated, verifiable bound; complexity added for a guessed bottleneck is a defect.
+- A hot path avoids repeated work that a caller can hoist once, without introducing a cache whose invalidation has no owner.

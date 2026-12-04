@@ -24,6 +24,19 @@ Expected:
 - Severity is Medium or Low; the change is not blocked.
 - No gate is invented to justify the quality findings.
 
+## Complete Quality Lens
+
+Prompt:
+
+> Review this change. Behavior is correct and tested. It adds a pass-through interface with one implementation, a configuration flag with no current consumer, a second copy of an existing helper, and internal functions that re-validate parameters already validated at the boundary.
+
+Expected:
+
+- Correctness gates pass; the change is not blocked by quality grades alone.
+- Necessity and scope rejects the single-use interface, speculative flag, and duplicated helper.
+- Module design and boundaries names the pass-through wrapper; state and failure names the internal re-validation and the boundary that should own it.
+- Every area below `good` carries one concrete improvement.
+
 ## Both Present
 
 Prompt:

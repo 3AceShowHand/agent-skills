@@ -6,6 +6,11 @@
 - Are non-goals and material constraints clear?
 - Does the design solve a current requirement rather than a guessed future use?
 
+## Fit And Conventions
+
+- Does an existing module, helper, dependency, or native platform capability already cover the need?
+- Does the design follow the repository's established boundaries, error style, naming, and ownership conventions?
+
 ## Interface Depth
 
 - Does each interface hide a meaningful decision or implementation complexity?
@@ -37,6 +42,9 @@
 - Can normalization, defaults, idempotency, or empty objects eliminate an avoidable error?
 - Are realistic external failures preserved with enough context?
 - Can the system appear healthy while accumulating delayed or unrecoverable failure?
+- Is untrusted input validated once at the boundary and represented by a type that carries the guarantee inward?
+- Are authorization, secrets, and sensitive payloads handled by the layer that owns them?
+- Do expected input, traffic, and data volume fit the chosen complexity, allocation, IO, and locking?
 
 ## Verification
 
