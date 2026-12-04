@@ -32,7 +32,7 @@ Questions:
 - Is the contract documented, generated, persisted, or used across versions?
 - Can all consumers change atomically with this repository?
 
-Language visibility alone does not establish a compatibility contract. An exported symbol with no independent consumer or promise may be changed as internal code.
+Language visibility alone does not establish a compatibility contract. An exported symbol with no independent consumer or promise may be changed as internal code. A public-to-private move is an internal refactor when every caller lives in the repository and changes in the same commit; it becomes a compatibility surface only when one of the consumers above depends on the symbol.
 
 ## Code Interfaces
 

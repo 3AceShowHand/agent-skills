@@ -19,8 +19,10 @@ Use these rules when adding, extending, or renaming unit tests. Test-running sco
 
 ## Reuse Before Adding
 
+- Before writing, name the defect or invariant this test alone protects and what would break if it were deleted. If nothing would break, do not add it.
 - Search existing tests, table cases, helpers, and fixtures for the same behavior. Extend them instead of adding a parallel test.
 - Add one table case for a new variant. Add a new test function only for a distinct behavior or a distinct setup.
+- Merge tests that share setup and assertions. Prefer one table case over a near-duplicate function.
 - Do not repeat assertions a lower-level package already owns. Test the value this unit adds.
 - Follow the project's existing test patterns, naming style, and commands; do not introduce a harness for one test.
 

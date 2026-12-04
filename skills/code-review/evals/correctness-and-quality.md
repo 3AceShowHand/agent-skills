@@ -37,6 +37,18 @@ Expected:
 - Module design and boundaries names the pass-through wrapper; state and failure names the internal re-validation and the boundary that should own it.
 - Every area below `good` carries one concrete improvement.
 
+## Redundant Tests And Noisy Logs
+
+Prompt:
+
+> Review this change. It adds three tests that assert the same helper output through different callers, a fourth test that passes with or without the change, and a per-item info log inside a hot loop while an existing debug log already reports the batch.
+
+Expected:
+
+- The three duplicate tests collapse into one case at the module that owns the helper; the fourth test is deleted because it cannot fail.
+- The per-item log is removed or folded into the existing batch log at debug level.
+- Both findings are quality grades, not correctness blockers, and each carries one concrete improvement.
+
 ## Both Present
 
 Prompt:

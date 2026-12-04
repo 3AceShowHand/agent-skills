@@ -33,6 +33,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 - Delete code, options, and abstractions made obsolete by the change instead of keeping both paths.
 - Reduce working memory with precise names, locality, shallow control flow, small scopes, and related code placed together.
 - Keep names and code shapes honest: similar forms should have similar semantics, side effects, and performance characteristics.
+- Add a log only for an event an operator needs; extend an existing log point instead of adding a parallel line, and keep per-item or high-frequency detail behind an existing debug level.
 - Add comments for contracts, invariants, constraints, ownership, concurrency, and non-obvious rejected alternatives, not narration.
 - Implement the boundaries, ownership, interfaces, failure model, and verification consequences established by `software-design` when it was used. Do not dilute those decisions with convenience wrappers or unrelated cleanup.
 
@@ -55,6 +56,7 @@ Proceed when the risk is acceptable. Pause only when a material risk cannot be r
   3. Package-wide, multi-package, full-suite, `-race`, or failpoint-enabled targets only when the user explicitly requests that scope.
 - The existence of a broader repository test target does not justify running it.
 - Honor explicit user limits on unit tests. Add or update tests only when changed behavior introduces uncovered correctness invariants; skip unit tests (and test-only abstractions or mock servers) for thin SDK or configuration wiring, internal panic assertions, or behavior directly covered by runtime or integration runs, and do not add or run tests ritualistically after every edit.
+- Before adding a test, name the defect or invariant it alone protects and what would break if it were deleted. Extend an existing test, table case, helper, or fixture for a new variant; do not add parallel coverage.
 - Read [unit test design](./references/unit-test-design.md) before adding, extending, or renaming a unit test.
 - Use existing project test patterns and commands from repository instructions.
 - Do not introduce a new test framework solely for one change unless the user requests it or the existing project decision supports it.

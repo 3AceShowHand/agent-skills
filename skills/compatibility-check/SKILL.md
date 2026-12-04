@@ -22,7 +22,7 @@ description: Use when a change may affect whether existing users can upgrade an 
 ## Workflow
 
 1. Define the supported upgrade path and the critical workflows that must keep working before, during, and after the upgrade.
-2. Identify actual consumers, persisted state, deployed components, automation, and compatibility promises. Do not infer a contract from language visibility alone.
+2. Identify actual consumers, persisted state, deployed components, automation, and compatibility promises. Do not infer a contract from language visibility alone: reducing an internal symbol from public to private is a legitimate refactor outcome when every caller is updated in the same change and no external, generated, documented, or cross-version consumer depends on it.
 3. Inspect only the relevant surfaces: APIs, CLI, configuration, protocols, schemas, storage, persisted data, observability contracts, and error semantics.
 4. Check old state and inputs with the new version, and mixed-version or downgrade behavior when the rollout model requires them.
 5. Classify each affected contract as compatible, behavior-changing, breaking, or unclear.

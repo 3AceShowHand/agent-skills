@@ -49,6 +49,8 @@ Examples:
 
 An internal exported symbol is not a breaking change by itself. Treat it as a compatibility surface only when an actual external, generated, documented, persisted, or cross-version consumer depends on it.
 
+Visibility reduction follows the same rule. A public-to-private move with every caller updated in the same repository is an internal refactor, not a break. Classify it as breaking only when an external, generated, documented, persisted, or cross-version consumer depends on the symbol.
+
 Required mitigations:
 
 - Explicit user direction for an intentional break.

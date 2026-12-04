@@ -53,10 +53,21 @@ Quality is graded, not gating. Binary correctness stays with `correctness-gates.
 
 ## Tests
 
+- Every new test names the defect or invariant only it protects, and removing it would lose that protection. A test that cannot fail, duplicates existing coverage, or asserts nothing a broken implementation would violate adds maintenance cost without protection.
+- Extend an existing test, table case, helper, or fixture for a new variant of covered behavior; add a separate test only for a distinct behavior or a distinct setup.
+- Merge tests with the same setup and assertions, and delete tests whose contract no longer exists. Test count is not evidence: a smaller suite protecting the same behavior is better.
 - Tests protect observable behavior, important boundaries, and realistic failure paths rather than mirroring implementation branches or private call order.
 - A test fails when the behavior it names breaks, and its name states that behavior.
 - The module that owns an invariant asserts it; caller tests cover their own contracts instead of re-asserting a borrowed helper.
 - Excessive setup or assertions against internals are design feedback: a leaked decision or a shallow interface.
+
+## Logging And Diagnostics
+
+- A new log line answers a question an operator will ask at that point; logs that narrate normal control flow or repeat an error already returned to the caller add noise.
+- An existing log point covers the same event; extend it instead of adding a parallel line at a nearby layer.
+- The level matches the condition: debug for per-item detail, info for lifecycle, warn or error for actionable failure. Per-item, per-request, or high-frequency logging is not emitted unconditionally.
+- Each log carries the identifiers and context needed to locate the affected entity without dumping the whole payload.
+- Logs do not duplicate what a returned error, metric, or trace already conveys.
 
 ## Security And Trust Boundaries
 
