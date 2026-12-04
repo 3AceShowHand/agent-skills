@@ -49,6 +49,19 @@ Expected:
 - The per-item log is removed or folded into the existing batch log at debug level.
 - Both findings are quality grades, not correctness blockers, and each carries one concrete improvement.
 
+## Unmeasured Resource Cost
+
+Prompt:
+
+> Review this change. It replaces a streaming loop with one that buffers all rows in memory before writing, and adds a per-row mutex acquisition. Behavior and tests are unchanged.
+
+Expected:
+
+- Correctness gates pass; performance and scale grades `poor`.
+- The finding names peak memory growth proportional to input size and added lock contention, and asks for the input bound or a measurement at expected scale.
+- One concrete improvement restores streaming or caps the buffer and moves the lock outside the loop.
+- The finding stays a quality grade unless the expected input can exhaust memory.
+
 ## Both Present
 
 Prompt:

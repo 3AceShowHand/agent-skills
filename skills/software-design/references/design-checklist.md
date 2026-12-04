@@ -45,6 +45,7 @@
 - Is untrusted input validated once at the boundary and represented by a type that carries the guarantee inward?
 - Are authorization, secrets, and sensitive payloads handled by the layer that owns them?
 - Do expected input, traffic, and data volume fit the chosen complexity, allocation, IO, and locking?
+- Is the expected CPU and memory cost of the new path stated relative to the path it replaces?
 
 ## Verification
 

@@ -25,7 +25,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 7. Preserve error context and handle realistic failures from external input, IO, networks, time, and concurrency at the layer that owns them.
 8. Remove only code, files, configuration, or tests made obsolete by the change.
 9. Add regression coverage only when the changed behavior needs it, then apply the minimum verification rule above.
-10. Review the final diff for scope, correctness, necessity, readability, consistency, module boundaries, tests, and specialist risks. Report results and remaining uncertainty.
+10. Review the final diff for scope, correctness, necessity, readability, consistency, module boundaries, tests, performance impact, and specialist risks. Report results and remaining uncertainty.
 
 ## Implementation Quality
 
@@ -33,6 +33,7 @@ description: Use when implementing a non-trivial feature or enhancement that req
 - Delete code, options, and abstractions made obsolete by the change instead of keeping both paths.
 - Reduce working memory with precise names, locality, shallow control flow, small scopes, and related code placed together.
 - Keep names and code shapes honest: similar forms should have similar semantics, side effects, and performance characteristics.
+- Check the changed path's resource cost as part of correctness: CPU work per operation, allocation rate and retained memory, IO, and lock contention. Keep it proportional to the path it replaces, and measure or explicitly flag the expected impact when the change is on a hot path.
 - Add a log only for an event an operator needs; extend an existing log point instead of adding a parallel line, and keep per-item or high-frequency detail behind an existing debug level.
 - Add comments for contracts, invariants, constraints, ownership, concurrency, and non-obvious rejected alternatives, not narration.
 - Implement the boundaries, ownership, interfaces, failure model, and verification consequences established by `software-design` when it was used. Do not dilute those decisions with convenience wrappers or unrelated cleanup.

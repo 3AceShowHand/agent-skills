@@ -22,7 +22,7 @@ description: Use for behavior-preserving refactors, staged rewrites, module move
 ## Workflow
 
 1. Define the behavior to preserve and the structure to change.
-2. State non-goals: no feature changes, no compatibility changes, no error-semantic changes, no performance claims unless explicitly requested.
+2. State non-goals: no feature changes, no compatibility changes, no error-semantic changes, no performance claims unless explicitly requested. Preserve CPU, memory, IO, and locking behavior in the same order and flag any refactor that could change them.
 3. When simplifying for readability, optimize for understanding rather than line count. Apply `ponytail` at `full` intensity to what the refactor removes, not to how densely the result is written: delete duplication, indirection, and unused structure before adding a replacement. Remove unnecessary nesting, indirection, state, duplication, abstraction, and comments that restate the code. Preserve behavior and project conventions. Do not compress function bodies or control-flow blocks onto one line; keep idiomatic clause headers such as `if err := f(); err != nil` with a multi-line body. Reject shorter code that obscures semantics.
 4. Inspect callers, tests, docs, configs, generated code, and public surfaces affected by the refactor.
 5. Add characterization tests when behavior is important and coverage is weak.

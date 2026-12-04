@@ -79,5 +79,6 @@ Quality is graded, not gating. Binary correctness stays with `correctness-gates.
 ## Performance And Scale
 
 - Algorithmic complexity, allocation, copying, IO, locking, and contention fit the expected input and traffic scale.
+- CPU work, allocation rate, peak and retained memory, IO, and lock contention stay proportional to the path the change replaces; an increase without a measured benefit is a regression.
 - An optimization is justified by measurement or a stated, verifiable bound; complexity added for a guessed bottleneck is a defect.
 - A hot path avoids repeated work that a caller can hoist once, without introducing a cache whose invalidation has no owner.
