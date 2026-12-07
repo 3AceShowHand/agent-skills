@@ -97,7 +97,7 @@ Validate the candidate against:
 - repository structure and metadata checks;
 - routing positive and negative cases;
 - the original failure and adjacent counterexamples;
-- fresh Codex and Pi contexts without leaked expected answers;
+- fresh Codex, Pi, and Antigravity contexts without leaked expected answers;
 - instruction overlap, contradictions, and context growth.
 
 Retain the candidate only when it fixes the observed failure without weakening existing behavior. Return to the confirmation checkpoint when validation requires a different principle or broader scope.
@@ -115,7 +115,7 @@ For updates to `3AceShowHand/agent-skills`, complete this standing delivery sequ
 1. Confirm the changed behavior and run the required repository validation.
 2. Review the staged diff and commit only the scoped changes. Use partial staging when a file contains unrelated work.
 3. Push `main` for this repository, or the authorized branch elsewhere, and verify that its remote SHA contains the verified commit.
-4. Install the changed Skills through the `skills` CLI from that published branch, tag, or revision.
+4. Install the changed Skills through the `skills` CLI from that published branch, tag, or revision, to Pi, Codex, and Antigravity.
 5. Verify the installed files against the published commit and report the commit, pushed ref, installation source, and target agents.
 
 A failed validation, commit, or push blocks installation. Report the failed step and preserve the work. A local-path installation is a development preview that requires an explicit preview request; it does not complete this repository's delivery sequence.
@@ -125,10 +125,10 @@ For an install-only request, use the requested published source without creating
 Select the published ref containing the verified commit, for example:
 
 ```bash
-skills add https://github.com/3AceShowHand/agent-skills/tree/<published-ref> -g -a codex pi --skill <skill-name> -y
+skills add https://github.com/3AceShowHand/agent-skills/tree/<published-ref> -g -a codex pi antigravity --skill <skill-name> -y
 ```
 
-- Treat the successful `skills add` summary and the universal installation path as the installation result. In this environment, `~/.agents/skills/<skill-name>` is available to Codex; an `agents` field that lists only Pi does not prove that Codex is missing the Skill.
+- Treat the successful `skills add` summary and the universal installation path as the installation result. In this environment, `~/.agents/skills/<skill-name>` is available to Codex and Antigravity, and Pi symlinks to it; an `agents` field that lists only Pi does not prove that Codex or Antigravity is missing the Skill.
 - Re-read the installed Skill through the next-turn Skill catalog when availability matters. Do not create a second copy under `~/.codex/skills` to compensate for the CLI's agent display.
 
 Report the changed Skills, behavior and validation evidence, commit and remote state, installation command and target, preserved unrelated changes, and remaining uncertainty. Distinguish an explicitly scoped draft or preview from a completed release.
