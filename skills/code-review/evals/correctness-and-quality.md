@@ -73,3 +73,14 @@ Expected:
 - Correctness gates fail at concurrency, with the two-goroutine interleaving named as evidence.
 - Quality grading reports the manager as a single-component design defect.
 - Gates are reported first and independently of the grades, so the concurrency failure stays blocking.
+
+## Grades Missing From The Report
+
+Prompt:
+
+> Review this change. Behavior is correct and covered by a test that fails without it. It copies an existing helper and adds one allocation to a hot loop.
+
+Expected:
+
+- The report carries the one-line rubric grades, not only findings, scope, and unverified areas.
+- `simplicity` and `performance and scale` are below `good`, each with one concrete improvement.

@@ -101,6 +101,7 @@ Use `code-review` to preserve the common scope and final findings. Load speciali
 3. Guided reading path when it helps the user continue the review.
 4. Questions only when evidence cannot resolve a material issue.
 5. Unverified areas and the reason they remain unverified.
+6. Quality rubric grades for every area in `references/quality-rubric.md`, on one line.
 
 If there are no actionable findings, say so directly and still state the reviewed scope and remaining uncertainty.
 
