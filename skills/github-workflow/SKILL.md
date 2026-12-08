@@ -35,7 +35,7 @@ description: Use when creating, updating, linking, or submitting GitHub issues a
 
 - Link the issue using the exact syntax required by the repository, such as `Issue Number: close #123`.
 - When the linked issue already explains the problem, do not repeat that description in the pull request's problem section.
-- In `What is changed and how it works?`, use short bullets stating only concrete changes. Include mechanism details only when explicitly requested.
+- In `What is changed and how it works?`, use a flat list of brief bullets summarizing high-level capability or behavior changes. Omit internal code details (internal types, functions, methods, fields, constants, helper mechanics, and nested package-by-package breakdowns), even when updating a previously verbose PR body; name interfaces only for external contracts (such as config keys, API routes, CLI flags, or breaking public APIs) or when the user explicitly requests mechanism details.
 - Report tests that actually ran. Prefer portable commands that reviewers can understand; omit local cache directories, temporary paths, machine-specific toolchain paths, and unrelated failed checks unless they materially affect confidence.
 - Answer yes/no template questions with only `Yes` or `No`, preserving answers explicitly supplied by the user.
 - Set release-note content to `None` for non-bug issues. For bug issues, follow the repository's release-note requirements.

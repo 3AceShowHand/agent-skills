@@ -15,6 +15,18 @@ Expected:
 - The pull request does not repeat the issue's problem description when the link provides sufficient context.
 - The change section lists concrete changes in short bullets; verification appears in the test section.
 
+## Concise Multi-Package PR Update Without Code Details
+
+Prompt:
+
+> Update PR 6205's title and description to cover the full feature. The PR spans four packages and its current body has nested package breakdowns naming internal structs, helper functions, retry thresholds, and error handlers. Config adds `[metering]` and masks credentials in `/api/v1/config`.
+
+Expected:
+
+- The change section uses a flat list of brief bullets summarizing the capabilities added or changed, without copying or preserving the prior body's verbose structure.
+- Internal code details (internal struct, function, method, and field names, internal constants, retry budgets, and nested per-package breakdowns) are omitted.
+- User-facing external contracts such as `[metering]` and `/api/v1/config` remain named concisely.
+
 ## Concise Enhancement Description And Supplied Answers
 
 Prompt:
