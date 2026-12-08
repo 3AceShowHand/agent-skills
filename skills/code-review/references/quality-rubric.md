@@ -71,6 +71,8 @@ Quality is graded, not gating. Binary correctness stays with `correctness-gates.
 
 ## Security And Trust Boundaries
 
+Blocking security claims live in `security-gates.md`; these bullets grade the change's security surface.
+
 - Untrusted input is validated once at the boundary, and the validated type carries the guarantee inward.
 - Authorization, authentication, and secret handling are decided at the layer that owns them, not duplicated across callers.
 - Logs, errors, and test fixtures do not expose secrets or sensitive payloads.

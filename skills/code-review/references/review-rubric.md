@@ -2,18 +2,19 @@
 
 ## Severity
 
-Severity follows the standard that owns the issue, and the two standards do not trade against each other:
+Severity follows the standard that owns the issue, and the standards do not trade against each other:
 
-- Critical: a failed gate from `correctness-gates.md` with data loss, security, availability, or severe compatibility impact.
-- High: any other failed or unverified gate from `correctness-gates.md`. Blocking.
+- Critical: a failed gate from `correctness-gates.md` or `security-gates.md` with data loss, security, availability, or severe compatibility impact.
+- High: any other failed or unverified gate from either gate file. Blocking.
 - Medium: a quality grade below `good` from `quality-rubric.md` that costs maintainability, on a change whose gates pass.
 - Low: isolated clarity or cleanup issue. Never blocking on its own.
 
 ## Verdict
 
-State the outcome as two separate results:
+State the outcome as three separate results:
 
 - Correctness gates: passed, failed, or unverified, naming each gate and its evidence.
+- Security gates: passed, failed, or unverified, naming each gate and its evidence, when a trust boundary is in scope.
 - Quality grades: `good`, `fair`, or `poor` per area with one improvement for anything below `good`.
 
 Do not compute a total score, and do not let a good quality grade compensate for a failed gate or an unverified behavior claim.
@@ -42,6 +43,7 @@ Build the example from the code under review rather than a paraphrase of the def
 - Concurrency and ordering.
 - Compatibility and migrations.
 - Tests and regression coverage.
+- Security and trust boundaries.
 - Observability and operator diagnosis.
 - Performance evidence when performance matters.
 

@@ -40,6 +40,7 @@ Falsified by naming an internal call path that reaches the branch.
 
 - Changes to behavior, API, configuration, wire format, or persisted format state their effect on existing consumers and data, or show that no consumer depends on the old behavior.
 - Error semantics stay consistent with the surrounding code: the same failure keeps one representation.
+- Every removed or renamed exported identifier is grepped repository-wide for remaining references; a reference that was not read leaves this gate unverified.
 - Falsified by naming one consumer, deployment, or stored record whose behavior changes silently.
 
 ## Evidence
